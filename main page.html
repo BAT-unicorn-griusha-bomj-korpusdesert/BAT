@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BAT — Main Page</title>
+    <style>
+      :root {
+        --bg: #050505;
+        --bg-2: #0d0d0f;
+        --panel: rgba(18, 18, 18, 0.7);
+        --panel-strong: #0d0d0d;
+        --line: rgba(255, 255, 255, 0.12);
+        --line-strong: rgba(255, 69, 69, 0.65);
+        --text: #f3f3f3;
+        --muted: rgba(255, 255, 255, 0.75);
+        --accent: #ff2d2d;
+        --accent-bright: #ff4f4f;
+        --shadow: rgba(255, 33, 33, 0.35);
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 65% 15%, rgba(255, 36, 36, 0.18), transparent 23%),
+          radial-gradient(circle at 35% 38%, rgba(255, 36, 36, 0.1), transparent 28%),
+          var(--bg);
+        color: var(--text);
+        font-family: Arial, Helvetica, sans-serif;
+        letter-spacing: 0.02em;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01), rgba(255,255,255,0.03));
+        pointer-events: none;
+      }
+      .page-shell {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 28px 80px;
+      }
+      .topbar {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 18px;
+        padding: 0 12px;
+        color: rgba(255,255,255,0.5);
+        text-transform: uppercase;
+        font-size: 10px;
+        letter-spacing: 0.4em;
+      }
+      .topbar .brand,
+      .topbar .stage {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .topbar .brand::before,
+      .topbar .stage::before {
+        content: "";
+        display: block;
+        width: 1px;
+        height: 14px;
+        background: rgba(255,255,255,0.2);
+      }
+      .topbar .brand::before { display: none; }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        align-items: center;
+        gap: 30px;
+        min-height: 760px;
+        padding: 30px 0 10px;
+        position: relative;
+      }
+      .hero-copy { position: relative; z-index: 2; }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 12px 8px 16px;
+        background: rgba(255, 0, 0, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: var(--accent);
+        font-size: 10px;
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+      .eyebrow .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 22px rgba(255, 70, 70, 0.8);
+      }
+      .headline {
+        margin: 0;
+        font-size: clamp(4.5rem, 7vw, 12rem);
+        line-height: 0.78;
+        letter-spacing: -0.08em;
+        font-weight: 900;
+        text-transform: uppercase;
+        color: rgba(255,255,255,0.95);
+        -webkit-text-stroke: 2px rgba(255,255,255,0.9);
+        text-shadow: 0 0 40px rgba(255,255,255,0.12);
+      }
+      .headline .accent {
+        display: block;
+        color: rgba(255,255,255,0.05);
+        -webkit-text-stroke: 1px rgba(255,255,255,0.18);
+      }
+      .support-text {
+        max-width: 440px;
+        margin: 26px 0 0;
+        font-size: 18px;
+        color: rgba(255,255,255,0.85);
+        line-height: 1.45;
+      }
+      .cta-row {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-top: 26px;
+      }
+      .cta-btn {
+        appearance: none;
+        border: none;
+        background: linear-gradient(135deg, var(--accent), #be0000);
+        color: white;
+        padding: 18px 34px;
+        min-width: 240px;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        cursor: pointer;
+        box-shadow: 0 18px 34px rgba(255, 44, 44, 0.36);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .cta-btn:hover,
+      .cta-btn:focus-visible {
+        transform: translateY(-2px);
+        box-shadow: 0 22px 38px rgba(255, 44, 44, 0.45);
+      }
+      .arrow {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.2);
+        color: white;
+      }
+      .hero-visual {
+        position: relative;
+        min-height: 620px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-right: 18px;
+      }
+      .hero-visual .red-label {
+        position: absolute;
+        inset: 20px 0 0 auto;
+        font-size: clamp(5rem, 8vw, 12rem);
+        font-weight: 900;
+        letter-spacing: -0.08em;
+        text-transform: uppercase;
+        color: rgba(255, 42, 42, 0.12);
+        transform: rotate(-4deg);
+        z-index: 0;
+        user-select: none;
+        white-space: nowrap;
+      }
+      .hero-photo {
+        position: relative;
+        width: min(78vw, 760px);
+        height: 610px;
+        border: 1px solid rgba(255,255,255,0.12);
+        background:
+          radial-gradient(circle at 52% 18%, rgba(255,255,255,0.24), rgba(255,255,255,0) 12%),
+          linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)),
+          linear-gradient(120deg, rgba(0,0,0,0.78), rgba(18,18,18,0.96) 38%, rgba(7,7,7,1));
+        box-shadow: inset 0 0 60px rgba(255,255,255,0.03), 0 0 30px rgba(255,0,0,0.08);
+        overflow: hidden;
+      }
+      .hero-photo::before {
+        content: "";
+        position: absolute;
+        inset: 24px 18px 24px 18px;
+        border: 1px solid rgba(255,255,255,0.08);
+      }
+      .hero-photo::after {
+        content: "";
+        position: absolute;
+        inset: 26% 8% 0 8%;
+        background:
+          radial-gradient(circle at 52% 15%, rgba(252,252,252,0.52), rgba(255,255,255,0) 10%),
+          linear-gradient(180deg, rgba(255,62,62,0.16), rgba(255,62,62,0) 30%),
+          linear-gradient(90deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.12) 45%, rgba(255,255,255,0) 100%);
+        clip-path: polygon(30% 0%, 70% 0%, 82% 18%, 100% 62%, 80% 100%, 18% 100%, 0% 60%, 12% 20%);
+        opacity: 0.9;
+      }
+      .hero-photo .person {
+        position: absolute;
+        right: 10%;
+        bottom: 0;
+        width: 62%;
+        height: 72%;
+        background:
+          radial-gradient(circle at 52% 18%, rgba(255,255,255,0.6), rgba(255,255,255,0) 12%),
+          linear-gradient(90deg, rgba(22,22,22,0.98), rgba(40,40,40,0.96) 30%, rgba(17,17,17,0.9) 100%);
+        border-radius: 42% 38% 0 0 / 28% 28% 0 0;
+        box-shadow: inset 0 0 18px rgba(255,255,255,0.08);
+        transform: translateX(8%) rotate(3deg);
+      }
+      .hero-photo .person::before {
+        content: "";
+        position: absolute;
+        left: 12%;
+        top: 0;
+        width: 36%;
+        height: 24%;
+        border-radius: 46% 50% 46% 54%;
+        background: radial-gradient(circle at 50% 32%, rgba(255,255,255,0.7), rgba(173,146,126,0.82) 30%, rgba(74,57,47,0.88) 68%, rgba(20,18,18,1) 100%);
+        box-shadow: 0 0 18px rgba(255,255,255,0.08);
+      }
+      .hero-photo .person::after {
+        content: "";
+        position: absolute;
+        left: 18%;
+        top: 24%;
+        width: 52%;
+        height: 18%;
+        border-radius: 50%;
+        background: rgba(255, 0, 0, 0.22);
+        filter: blur(12px);
+      }
+      .hero-steps {
+        position: absolute;
+        right: 10%;
+        top: 26%;
+        display: grid;
+        gap: 24px;
+        font-size: 18px;
+        line-height: 1.4;
+        color: rgba(255,255,255,0.8);
+      }
+      .step-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+      }
+      .step-number {
+        min-width: 48px;
+        color: var(--accent);
+        font-weight: 700;
+        font-size: 18px;
+      }
+      .step-item strong {
+        display: block;
+        font-size: 12px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: rgba(255,255,255,0.78);
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        margin-top: 4px;
+        background: rgba(0,0,0,0.15);
+      }
+      .stat {
+        padding: 32px 18px 28px;
+        border-right: 1px solid var(--line);
+        text-align: center;
+      }
+      .stat:last-child { border-right: none; }
+      .stat .value {
+        display: block;
+        font-size: clamp(2.2rem, 3vw, 3.4rem);
+        font-weight: 700;
+        color: var(--accent);
+        line-height: 1;
+      }
+      .stat .label {
+        display: block;
+        margin-top: 12px;
+        font-size: 11px;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+        color: rgba(255,255,255,0.7);
+      }
+      .menu-section { padding-top: 68px; }
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 20px;
+        padding: 18px 0 12px;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        text-transform: uppercase;
+        letter-spacing: 0.22em;
+        color: rgba(255,255,255,0.6);
+      }
+      .section-header .eyebrow-small {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 10px;
+      }
+      .section-header .eyebrow-small::before {
+        content: "";
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 18px rgba(255, 35, 35, 0.6);
+      }
+      .section-header .title {
+        margin: 0;
+        font-size: clamp(2.5rem, 5vw, 5rem);
+        line-height: 0.9;
+        letter-spacing: -0.06em;
+        color: rgba(255,255,255,0.92);
+        text-transform: uppercase;
+        font-weight: 900;
+      }
+      .section-header .action {
+        font-size: 12px;
+        color: rgba(255,255,255,0.8);
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+      }
+      .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 22px;
+        padding: 32px 0 0;
+      }
+      .menu-card {
+        background: rgba(255,255,255,0.02);
+        border: 1px solid rgba(255,255,255,0.1);
+        position: relative;
+        min-height: 440px;
+        padding: 18px 18px 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+      .menu-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(255, 65, 65, 0.35);
+        box-shadow: 0 18px 30px rgba(0,0,0,0.28), 0 0 20px rgba(255,42,42,0.07);
+      }
+      .menu-card .pattern {
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.02) 2px, rgba(0,0,0,0.02) 2px, rgba(0,0,0,0.02) 4px);
+        opacity: 0.9;
+      }
+      .menu-card .image {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 220px;
+        border: 1px solid rgba(255,255,255,0.15);
+        background: rgba(0,0,0,0.18);
+        overflow: hidden;
+      }
+      .menu-card .image::before {
+        content: "";
+        position: absolute;
+        inset: 14% 12% 18% 12%;
+        background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01));
+        border: 1px solid rgba(255,255,255,0.08);
+        transform: skewX(-18deg);
+      }
+      .menu-card .image::after {
+        content: "";
+        position: absolute;
+        width: 110%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, rgba(255, 53, 53, 0.9), transparent);
+        transform: rotate(-18deg) translateY(-22px);
+      }
+      .menu-card .add-btn {
+        position: absolute;
+        left: 50%;
+        bottom: 25px;
+        z-index: 3;
+        transform: translateX(-50%);
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        border: none;
+        background: linear-gradient(135deg, #ff3b3b, #a90000);
+        color: white;
+        font-size: 34px;
+        line-height: 1;
+        cursor: pointer;
+        box-shadow: 0 0 24px rgba(255, 45, 45, 0.38);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .menu-card .add-btn:hover,
+      .menu-card .add-btn:focus-visible {
+        transform: translateX(-50%) scale(1.07);
+      }
+      .menu-card .add-btn.selected {
+        background: linear-gradient(135deg, #2fd36d, #0d8d57);
+        box-shadow: 0 0 25px rgba(47, 211, 109, 0.35);
+      }
+      .menu-card .meta {
+        position: relative;
+        z-index: 1;
+        margin-top: 18px;
+      }
+      .menu-card .meta .sub {
+        display: block;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.24em;
+        font-size: 10px;
+        color: rgba(255,255,255,0.55);
+      }
+      .menu-card .meta h3 {
+        margin: 0;
+        font-size: 28px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .menu-card .meta .desc {
+        margin: 10px 0 12px;
+        font-size: 12px;
+        color: rgba(255,255,255,0.62);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .menu-card .meta .price {
+        display: inline-block;
+        color: var(--accent);
+        font-size: 25px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+      }
+      .floating-panel {
+        position: fixed;
+        right: 22px;
+        bottom: 30px;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.9);
+        color: #111;
+        border: none;
+        display: grid;
+        place-items: center;
+        font-size: 28px;
+        cursor: pointer;
+        box-shadow: 0 8px 24px rgba(255,255,255,0.14);
+      }
+      .bottom-nav {
+        position: fixed;
+        left: 50%;
+        bottom: 20px;
+        transform: translateX(-50%);
+        width: min(80vw, 980px);
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        background: rgba(0, 0, 0, 0.62);
+        border: 1px solid rgba(255,255,255,0.12);
+        backdrop-filter: blur(12px);
+      }
+      .nav-item {
+        appearance: none;
+        border: none;
+        background: transparent;
+        color: rgba(255,255,255,0.75);
+        padding: 16px 18px 14px;
+        cursor: pointer;
+        text-transform: uppercase;
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      }
+      .nav-item.active,
+      .nav-item:hover,
+      .nav-item:focus-visible {
+        color: #fff;
+        background: rgba(255,255,255,0.03);
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+      }
+      .nav-icon {
+        display: block;
+        width: 18px;
+        height: 18px;
+        margin: 0 auto 10px;
+        border-radius: 50%;
+        border: 2px solid rgba(255,255,255,0.8);
+        position: relative;
+      }
+      .nav-item:nth-child(1) .nav-icon { border-color: rgba(255,255,255,0.75); }
+      .nav-item:nth-child(2) .nav-icon { border-radius: 4px; }
+      .nav-item:nth-child(3) .nav-icon::before,
+      .nav-item:nth-child(4) .nav-icon::before {
+        content: "";
+        position: absolute;
+        inset: 4px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.18);
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 92px;
+        transform: translateX(-50%) translateY(12px);
+        background: rgba(16, 16, 16, 0.95);
+        color: #fff;
+        border: 1px solid rgba(255,255,255,0.12);
+        padding: 12px 16px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-size: 11px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+      .toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+      @media (max-width: 1100px) {
+        .hero { grid-template-columns: 1fr; min-height: auto; }
+        .hero-visual { order: -1; margin-top: 8px; }
+        .hero-steps {
+          position: static;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          padding: 18px 0 0;
+          width: 100%;
+        }
+        .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 680px) {
+        .page-shell { padding-left: 16px; padding-right: 16px; }
+        .topbar { letter-spacing: 0.15em; font-size: 8px; }
+        .headline { font-size: 4rem; }
+        .hero-steps { grid-template-columns: 1fr; }
+        .cta-row { flex-wrap: wrap; }
+        .stats-grid, .menu-grid, .bottom-nav { grid-template-columns: 1fr; }
+        .bottom-nav { width: calc(100% - 20px); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="brand">Bat / Super Extended Series</div>
+        <div class="stage">Est. 2024 — Kyiv</div>
+      </header>
+
+      <main>
+        <section class="hero" id="home">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="dot"></span> TРЕШ • 0% страху</div>
+            <h1 class="headline">
+              <span>ІЖ.</span>
+              <span class="accent">ЗНІМАЙ.</span>
+              <span>ШОКУЙ.</span>
+            </h1>
+            <p class="support-text">Безкомпромісні бурґери для тих, хто не замовляє «як зажди».</p>
+            <div class="cta-row">
+              <button class="cta-btn" id="openMenuBtn" type="button">Відкрити меню</button>
+              <span class="arrow">→</span>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-label="hero visual">
+            <div class="red-label">Горячe</div>
+            <div class="hero-photo">
+              <div class="person"></div>
+            </div>
+            <div class="hero-steps">
+              <div class="step-item">
+                <span class="step-number">1.</span>
+                <div><strong>Замов</strong> будь-який бургер у VAT</div>
+              </div>
+              <div class="step-item">
+                <span class="step-number">2.</span>
+                <div><strong>Зніми</strong> свій сміщний момент у сторіс</div>
+              </div>
+              <div class="step-item">
+                <span class="step-number">3.</span>
+                <div><strong>Бери участь</strong> у розіграші головного призу</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="stats-grid" aria-label="restaurant stats">
+          <div class="stat">
+            <span class="value">35 хв</span>
+            <span class="label">Швидка доставка</span>
+          </div>
+          <div class="stat">
+            <span class="value">100%</span>
+            <span class="label">Справжнє м'ясо</span>
+          </div>
+          <div class="stat">
+            <span class="value">4.9</span>
+            <span class="label">Рейтинг гостей</span>
+          </div>
+        </section>
+
+        <section class="menu-section" id="menu">
+          <div class="section-header">
+            <div class="eyebrow-small">Type 01 / Vat Monster Burgers</div>
+            <h2 class="title">МОНСТР-МЕНЮ</h2>
+            <div class="action">Дивитися все →</div>
+          </div>
+
+          <div class="menu-grid">
+            <article class="menu-card">
+              <div class="pattern"></div>
+              <div class="image" aria-hidden="true"></div>
+              <button class="add-btn" type="button" aria-label="Add burger">+</button>
+              <div class="meta">
+                <span class="sub">Бургер</span>
+                <h3>Назва</h3>
+                <p class="desc">Короткий опис / склад / бага</p>
+                <span class="price">/ [Ціна] ₽</span>
+              </div>
+            </article>
+
+            <article class="menu-card">
+              <div class="pattern"></div>
+              <div class="image" aria-hidden="true"></div>
+              <button class="add-btn" type="button" aria-label="Add burger">+</button>
+              <div class="meta">
+                <span class="sub">Бургер</span>
+                <h3>Назва</h3>
+                <p class="desc">Короткий опис / склад / бага</p>
+                <span class="price">/ [Ціна] ₽</span>
+              </div>
+            </article>
+
+            <article class="menu-card">
+              <div class="pattern"></div>
+              <div class="image" aria-hidden="true"></div>
+              <button class="add-btn" type="button" aria-label="Add burger">+</button>
+              <div class="meta">
+                <span class="sub">Бургер</span>
+                <h3>Назва</h3>
+                <p class="desc">Короткий опис / склад / бага</p>
+                <span class="price">/ [Ціна] ₽</span>
+              </div>
+            </article>
+
+            <article class="menu-card">
+              <div class="pattern"></div>
+              <div class="image" aria-hidden="true"></div>
+              <button class="add-btn" type="button" aria-label="Add burger">+</button>
+              <div class="meta">
+                <span class="sub">Бургер</span>
+                <h3>Назва</h3>
+                <p class="desc">Короткий опис / склад / бага</p>
+                <span class="price">/ [Ціна] ₽</span>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="bottom-nav" aria-label="bottom navigation">
+      <button class="nav-item active" data-target="home" type="button">
+        <span class="nav-icon" aria-hidden="true"></span>
+        Головна
+      </button>
+      <button class="nav-item" data-target="menu" type="button">
+        <span class="nav-icon" aria-hidden="true"></span>
+        Меню
+      </button>
+      <button class="nav-item" type="button">
+        <span class="nav-icon" aria-hidden="true"></span>
+        Кошик
+      </button>
+      <button class="nav-item" type="button">
+        <span class="nav-icon" aria-hidden="true"></span>
+        Профіль
+      </button>
+    </div>
+
+    <button class="floating-panel" id="cartToggle" type="button" aria-label="Cart">◉</button>
+    <div class="toast" id="toast">Додано до кошика</div>
+
+    <script>
+      const navItems = document.querySelectorAll('.nav-item[data-target]');
+      navItems.forEach((item) => {
+        item.addEventListener('click', () => {
+          const targetId = item.dataset.target;
+          const target = document.getElementById(targetId);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          document.querySelectorAll('.nav-item[data-target]').forEach((nav) => nav.classList.toggle('active', nav === item));
+        });
+      });
+
+      document.getElementById('openMenuBtn').addEventListener('click', () => {
+        document.getElementById('menu').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.querySelectorAll('.nav-item[data-target]').forEach((nav) => nav.classList.toggle('active', nav.dataset.target === 'menu'));
+      });
+
+      const toast = document.getElementById('toast');
+      document.querySelectorAll('.add-btn').forEach((button) => {
+        button.addEventListener('click', () => {
+          button.classList.toggle('selected');
+          button.textContent = button.classList.contains('selected') ? '✓' : '+';
+          toast.textContent = button.classList.contains('selected') ? 'Додано до кошика' : 'Видалено з кошика';
+          toast.classList.add('visible');
+          clearTimeout(button._toastTimer);
+          button._toastTimer = setTimeout(() => toast.classList.remove('visible'), 1400);
+        });
+      });
+
+      document.getElementById('cartToggle').addEventListener('click', () => {
+        const selected = document.querySelectorAll('.add-btn.selected').length;
+        toast.textContent = selected ? `У кошику: ${selected} позицій` : 'Кошик порожній';
+        toast.classList.add('visible');
+        setTimeout(() => toast.classList.remove('visible'), 1400);
+      });
+    </script>
+  </body>
+</html>
